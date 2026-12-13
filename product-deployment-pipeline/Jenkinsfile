@@ -1,0 +1,45 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking source code'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing application'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t enterprise-web:v1 -f product-docker/Dockerfile product-docker'
+            }
+        }
+
+        stage('Deployment') {
+            steps {
+                sh 'docker rm -f enterprise-web-container || true'
+                sh 'docker run -d --name enterprise-web-container -p 8080:80 enterprise-web:v1'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Deployment successful!'
+        }
+        failure {
+            echo 'Deployment failed!'
+        }
+    }
+}

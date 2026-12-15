@@ -4,9 +4,10 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking source code'
+                checkout scm
+                echo 'Source code checkout completed'
             }
-        }
+        }             
 
         stage('Build') {
             steps {

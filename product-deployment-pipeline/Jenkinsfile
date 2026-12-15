@@ -16,7 +16,8 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Testing application'
+                sh 'grep -q "Automated Enterprise Deployment Platform" product-docker/app/index.html'
+                echo 'Application test passed'
             }
         }
 
